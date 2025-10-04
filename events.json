@@ -1,0 +1,50 @@
+[
+    {
+        "id": "e1",
+        "title": "Hackathon 2023 Finals",
+        "date": "2023-12-15T10:00:00Z",
+        "description": "Witness the most innovative projects from our brightest minds. Food and prizes for participants!",
+        "location": "Auditorium",
+        "link": "#"
+    },
+    {
+        "id": "e2",
+        "title": "Guest Lecture: AI in Healthcare",
+        "date": "2023-12-20T14:30:00Z",
+        "description": "Prof. Anya Sharma from Tech Uni will share insights on the future of AI in medical diagnostics.",
+        "location": "Seminar Hall 1",
+        "link": "#"
+    },
+    {
+        "id": "e3",
+        "title": "Cultural Fest Auditions",
+        "date": "2024-01-05T09:00:00Z",
+        "description": "Showcase your talent in dance, music, drama, and more for our annual cultural fest.",
+        "location": "Amphitheater",
+        "link": "#"
+    },
+    {
+        "id": "e4",
+        "title": "Career Workshop: Resume Building",
+        "date": "2024-01-10T11:00:00Z",
+        "description": "Learn how to craft a winning resume that stands out to top employers.",
+        "location": "Placement Cell",
+        "link": "#"
+    },
+    {
+        "id": "e5",
+        "title": "Sports Day Registration",
+        "date": "2024-01-25T09:00:00Z",
+        "description": "Sign up for various sports events, including football, basketball, athletics, and more!",
+        "location": "Sports Ground Office",
+        "link": "#"
+    },
+    {
+        "id": "e6",
+        "title": "Open Source Contribution Drive",
+        "date": "2024-02-01T10:00:00Z",
+        "description": "Join our club to learn about contributing to open-source projects and expand your portfolio.",
+        "location": "CS Lab 3",
+        "link": "#"
+    }
+]

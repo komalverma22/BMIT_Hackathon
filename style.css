@@ -1,0 +1,403 @@
+/* Basic Reset & Base Styles */
+:root {
+    --primary-color: #0056b3; /* A nice blue, adjust to BMIET's color */
+    --secondary-color: #007bff; /* Lighter blue */
+    --accent-color: #28a745; /* Green for actions */
+    --text-color: #333;
+    --light-text-color: #fff;
+    --background-color: #f8f9fa;
+    --light-bg-color: #ffffff;
+    --border-color: #e0e0e0;
+    --card-shadow: 0 4px 8px rgba(0,0,0,0.05);
+    --breakpoint-tablet: 768px;
+    --breakpoint-desktop: 1024px;
+}
+
+body {
+    font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    line-height: 1.6;
+    margin: 0;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    scroll-behavior: smooth;
+}
+
+/* Accessibility: Skip Link */
+.skip-link {
+    position: absolute;
+    left: -9999px;
+    top: auto;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    z-index: 999;
+}
+.skip-link:focus {
+    position: static;
+    width: auto;
+    height: auto;
+    background-color: var(--primary-color);
+    color: var(--light-text-color);
+    padding: 8px 12px;
+    border-radius: 4px;
+    text-decoration: none;
+    left: 0;
+    top: 0;
+}
+
+/* Global Container for content centering */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* Typography */
+h1, h2, h3, h4 {
+    font-family: 'Montserrat', sans-serif; /* You might link Google Fonts for this */
+    color: var(--primary-color);
+    margin-top: 0;
+    margin-bottom: 15px;
+}
+
+h1 { font-size: 2.5em; }
+h2 { font-size: 2em; }
+h3 { font-size: 1.75em; }
+h4 { font-size: 1.25em; }
+
+a {
+    color: var(--secondary-color);
+    text-decoration: none;
+}
+a:hover {
+    text-decoration: underline;
+}
+
+/* Buttons */
+.button {
+    display: inline-block;
+    padding: 10px 20px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    border: none; /* Ensure no default button border */
+    cursor: pointer; /* Indicate it's clickable */
+}
+
+.button.primary {
+    background-color: var(--primary-color);
+    color: var(--light-text-color);
+}
+.button.primary:hover {
+    background-color: #004494; /* Darker shade */
+    transform: translateY(-2px);
+}
+
+.button.secondary {
+    background-color: var(--secondary-color);
+    color: var(--light-text-color);
+}
+.button.secondary:hover {
+    background-color: #0069d9; /* Darker shade */
+    transform: translateY(-2px);
+}
+
+.button.link {
+    background: none;
+    color: var(--secondary-color);
+    padding: 0;
+    text-decoration: underline;
+    font-weight: normal;
+}
+.button.link:hover {
+    color: var(--primary-color);
+    text-decoration: none;
+    transform: none;
+}
+
+/* Header */
+.site-header {
+    background-color: var(--light-bg-color);
+    border-bottom: 1px solid var(--border-color);
+    padding: 10px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: var(--card-shadow);
+}
+
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.site-logo {
+    margin: 0;
+    font-size: 1.8em;
+}
+.site-logo a {
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: bold;
+}
+.site-logo a:hover {
+    text-decoration: none;
+}
+
+/* Navigation - Mobile First */
+.nav-toggle {
+    display: block; /* Show on mobile */
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 10px;
+    position: relative;
+    z-index: 101; /* Above nav */
+}
+
+.hamburger {
+    display: block;
+    width: 25px;
+    height: 3px;
+    background-color: var(--primary-color);
+    position: relative;
+    transition: background-color 0.3s ease;
+}
+.hamburger::before,
+.hamburger::after {
+    content: '';
+    display: block;
+    width: 100%;
+    height: 3px;
+    background-color: var(--primary-color);
+    position: absolute;
+    transition: transform 0.3s ease;
+}
+.hamburger::before { top: -8px; }
+.hamburger::after { bottom: -8px; }
+
+/* Hamburger animation for 'X' */
+.nav-toggle[aria-expanded="true"] .hamburger {
+    background-color: transparent;
+}
+.nav-toggle[aria-expanded="true"] .hamburger::before {
+    transform: translateY(8px) rotate(45deg);
+}
+.nav-toggle[aria-expanded="true"] .hamburger::after {
+    transform: translateY(-8px) rotate(-45deg);
+}
+
+
+.primary-navigation {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 100%; /* Full width mobile */
+    height: 100vh;
+    background-color: var(--primary-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transform: translateX(100%); /* Off-screen by default */
+    transition: transform 0.3s ease-out;
+    z-index: 99;
+}
+.primary-navigation[aria-expanded="true"] {
+    transform: translateX(0); /* Slide in */
+}
+
+.primary-navigation ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    text-align: center;
+}
+.primary-navigation li {
+    margin: 20px 0;
+}
+.primary-navigation a {
+    color: var(--light-text-color);
+    font-size: 1.5em;
+    font-weight: bold;
+    text-decoration: none;
+    display: block;
+    padding: 10px 20px;
+    transition: background-color 0.2s ease;
+}
+.primary-navigation a:hover,
+.primary-navigation a:focus {
+    background-color: rgba(255, 255, 255, 0.1);
+    text-decoration: none;
+}
+
+
+/* Hero Section */
+.hero-section {
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://via.placeholder.com/1920x600/0056b3/ffffff?text=BMIET+Campus+Image') center/cover no-repeat;
+    color: var(--light-text-color);
+    text-align: center;
+    padding: 100px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 400px;
+}
+
+.hero-content {
+    max-width: 800px;
+}
+
+.hero-section h2 {
+    font-size: 3em;
+    color: var(--light-text-color);
+    margin-bottom: 20px;
+}
+.hero-section p {
+    font-size: 1.2em;
+    margin-bottom: 30px;
+}
+
+/* Campus Sections (Events, Clubs, Labs, Library) */
+.campus-section {
+    padding: 60px 0;
+}
+.campus-section.light-bg {
+    background-color: var(--light-bg-color);
+}
+.campus-section h3 {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+/* Filter/Search Controls */
+.filter-controls {
+    display: flex;
+    flex-wrap: wrap; /* Allow wrapping on small screens */
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 30px;
+}
+.filter-controls input[type="text"] {
+    padding: 10px 15px;
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    font-size: 1em;
+    flex-grow: 1; /* Allow input to grow */
+    max-width: 400px; /* Limit max width */
+}
+.filter-controls .button {
+    min-width: 100px; /* Ensure buttons have minimum width */
+}
+
+
+/* Card Layout */
+.grid-layout {
+    display: grid;
+    gap: 25px;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* Responsive grid */
+}
+
+.card {
+    background-color: var(--light-bg-color);
+    border-radius: 8px;
+    box-shadow: var(--card-shadow);
+    padding: 20px;
+    transition: transform 0.2s ease-in-out;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+.card:hover {
+    transform: translateY(-5px);
+}
+.card h4 {
+    color: var(--primary-color);
+    margin-top: 0;
+    margin-bottom: 10px;
+}
+.card p {
+    font-size: 0.95em;
+    margin-bottom: 15px;
+    flex-grow: 1; /* Make paragraphs grow to fill space */
+}
+
+.card .button {
+    align-self: flex-start; /* Align button to start */
+}
+
+/* Specific card types might have minor adjustments */
+.event-card {
+    /* add event specific styles later if needed */
+}
+.event-card .event-date {
+    font-weight: bold;
+    color: var(--secondary-color);
+    margin-bottom: 5px;
+}
+
+
+/* Footer */
+.site-footer {
+    background-color: var(--primary-color);
+    color: var(--light-text-color);
+    text-align: center;
+    padding: 30px 20px;
+    font-size: 0.9em;
+}
+.site-footer p {
+    margin: 5px 0;
+}
+
+/* Responsive Adjustments */
+@media (min-width: var(--breakpoint-tablet)) {
+    .nav-toggle {
+        display: none; /* Hide hamburger on larger screens */
+    }
+    .primary-navigation {
+        position: static; /* Static positioning */
+        transform: translateX(0); /* Always visible */
+        height: auto;
+        background-color: transparent;
+        width: auto;
+    }
+    .primary-navigation ul {
+        display: flex;
+        gap: 20px;
+        text-align: left;
+    }
+    .primary-navigation li {
+        margin: 0;
+    }
+    .primary-navigation a {
+        color: var(--primary-color); /* Change color for desktop */
+        font-size: 1em;
+        padding: 5px 10px;
+    }
+    .primary-navigation a:hover,
+    .primary-navigation a:focus {
+        background-color: transparent;
+        text-decoration: underline;
+    }
+
+    .hero-section h2 {
+        font-size: 4em;
+    }
+    .hero-section p {
+        font-size: 1.5em;
+    }
+}
+
+@media (min-width: var(--breakpoint-desktop)) {
+    h1 { font-size: 3em; }
+    h2 { font-size: 2.5em; }
+    h3 { font-size: 2em; }
+    .hero-section {
+        padding: 150px 20px;
+        min-height: 500px;
+    }
+}

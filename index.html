@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BMIET Campus Hub</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
+    </head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <header class="site-header">
+        <div class="header-container">
+            <h1 class="site-logo"><a href="#hero">BMIET Campus Hub</a></h1>
+            <button class="nav-toggle" aria-controls="primary-navigation" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="hamburger"></span>
+            </button>
+            <nav class="primary-navigation" id="primary-navigation">
+                <ul>
+                    <li><a href="#events">Events</a></li>
+                    <li><a href="#clubs">Clubs & Societies</a></li>
+                    <li><a href="#labs">Labs & Resources</a></li>
+                    <li><a href="#library">Library Highlights</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main-content">
+        <section id="hero" class="hero-section">
+            <div class="hero-content">
+                <h2>Your Gateway to Campus Life!</h2>
+                <p>Discover exciting events, vibrant clubs, essential resources, and the heart of our academic community.</p>
+                <a href="#events" class="button primary">Explore What's Happening</a>
+            </div>
+        </section>
+
+        <section id="events" class="campus-section">
+            <div class="container">
+                <h3>Upcoming Events</h3>
+                <div class="filter-controls">
+                    <input type="text" id="event-search" placeholder="Search events..." aria-label="Search events">
+                    <button class="button secondary" id="reset-event-filter">Reset Filter</button>
+                </div>
+                <div class="event-list grid-layout" aria-live="polite" aria-atomic="true">
+                    <p class="loading-message">Loading events...</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="clubs" class="campus-section light-bg">
+            <div class="container">
+                <h3>Clubs & Societies</h3>
+                <p>Get involved! Explore the diverse range of clubs and societies at BMIET.</p>
+                <div class="club-list grid-layout">
+                    <article class="card club-card">
+                        <h4>Coding Ninjas</h4>
+                        <p>Sharpen your coding skills and participate in competitive programming challenges.</p>
+                        <a href="#" class="button link">Learn More</a>
+                    </article>
+                    <article class="card club-card">
+                        <h4>Literary Circle</h4>
+                        <p>Discuss books, write poetry, and express your creative voice.</p>
+                        <a href="#" class="button link">Learn More</a>
+                    </article>
+                    <article class="card club-card">
+                        <h4>Robotics Club</h4>
+                        <p>Build, innovate, and compete with cutting-edge robotics technology.</p>
+                        <a href="#" class="button link">Learn More</a>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="labs" class="campus-section">
+            <div class="container">
+                <h3>Labs & Academic Resources</h3>
+                <p>Access the tools and facilities you need for your academic success.</p>
+                <div class="resource-list grid-layout">
+                    <article class="card resource-card">
+                        <h4>Computer Science Lab</h4>
+                        <p>State-of-the-art workstations for programming and research.</p>
+                        <a href="#" class="button link">View Schedule</a>
+                    </article>
+                    <article class="card resource-card">
+                        <h4>Electronics Workshop</h4>
+                        <p>Equipped for circuit design, prototyping, and hands-on projects.</p>
+                        <a href="#" class="button link">Find Location</a>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="library" class="campus-section light-bg">
+            <div class="container">
+                <h3>Library Highlights</h3>
+                <p>Your hub for knowledge and quiet study. Discover new arrivals and key services.</p>
+                <div class="library-highlights grid-layout">
+                    <article class="card library-card">
+                        <h4>Digital Resources</h4>
+                        <p>Access e-journals, databases, and online learning platforms.</p>
+                        <a href="#" class="button link">Explore Digital Library</a>
+                    </article>
+                    <article class="card library-card">
+                        <h4>Quiet Study Zones</h4>
+                        <p>Dedicated areas for focused individual and group study.</p>
+                        <a href="#" class="button link">Book a Slot</a>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>&copy; 2023 BMIET Campus Hub. All rights reserved.</p>
+            <p>Made with ❤️ for BMIET Students.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
